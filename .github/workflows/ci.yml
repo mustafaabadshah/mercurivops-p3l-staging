@@ -1,0 +1,19 @@
+name: MercurivOps Staging CI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Simulated dependency check
+        run: |
+          echo "Checking application dependencies..."
+          echo "ERROR: Required dependency is missing."
+          exit 1

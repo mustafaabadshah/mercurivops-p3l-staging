@@ -1,6 +1,4 @@
-import os
-import threading
-import time
+
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
 class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
@@ -25,12 +23,5 @@ def run(server_class=HTTPServer, handler_class=SimpleHTTPRequestHandler, port=80
     print(f'Starting server on port {port}...')
     httpd.serve_forever()
 
-def crash_test_timer():
-    time.sleep(40)
-    print('crash test: stopping', flush=True)
-    os._exit(1)
-
 if __name__ == '__main__':
-    t = threading.Thread(target=crash_test_timer, daemon=True)
-    t.start()
     run()

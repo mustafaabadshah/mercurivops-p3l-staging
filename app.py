@@ -53,7 +53,7 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
             try:
                 features = [float(x) for x in features_param[0].split(',')]
                 if len(features) != 4:
-                    raise ValueError("Expected 4 features")
+                    raise ValueError("Four numbers separated by commas are needed")
                 pred_idx = model.predict([features])[0]
                 pred_name = iris.target_names[pred_idx]
                 self.send_response(200)
@@ -65,7 +65,7 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
                 self.send_response(400)
                 self.send_header('Content-Type', 'application/json; charset=utf-8')
                 self.end_headers()
-                self.wfile.write(json.dumps({"error": "Invalid features input"}).encode('utf-8'))
+                self.wfile.write(json.dumps({"error": "Four numbers separated by commas are needed"}).encode('utf-8'))
         else:
             self.send_response(404)
             self.end_headers()

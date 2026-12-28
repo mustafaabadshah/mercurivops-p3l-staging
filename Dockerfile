@@ -2,6 +2,8 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
+ENV PYTHONUNBUFFERED=1
+
 RUN useradd --create-home --shell /bin/bash appuser
 
 COPY requirements.txt .

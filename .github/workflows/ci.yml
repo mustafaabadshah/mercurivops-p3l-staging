@@ -24,3 +24,8 @@ jobs:
         run: |
           curl -f http://127.0.0.1:8080/health
           curl -f http://127.0.0.1:8080/version
+      - name: Check prediction endpoint
+        run: |
+          response=$(curl -fsS http://127.0.0.1:8080/predict?features=5.1,3.5,1.4,0.2)
+          echo "$response"
+          echo "$response" | grep -q setosa

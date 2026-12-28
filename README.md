@@ -13,6 +13,8 @@
 
 ## Endpoints
 
-- `/`: Returns `OK`
-- `/health`: Returns `OK`
-- `/version`: Returns `1.1`
+- `/`: Returns a greeting message (`Hello from MercurivOps`)
+- `/health`: Returns health check status (`OK`)
+- `/version`: Returns the application version (`2.0`)
+- `/model`: Returns iris model metadata and accuracy as JSON
+- `/predict`: Returns iris prediction for provided comma-separated features query parameter (`?features=5.1,3.5,1.4,0.2`)

@@ -16,3 +16,4 @@
 - `/`: Returns `OK`
 - `/health`: Returns `OK`
 - `/version`: Returns `1.1`
+- `/name`: Returns `iris`

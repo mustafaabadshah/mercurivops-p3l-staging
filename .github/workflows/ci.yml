@@ -12,8 +12,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Simulated dependency check
+      - name: Check compilation
+        run: python -m py_compile app.py
+      - name: Start application
         run: |
-          echo "Checking application dependencies..."
-          echo "ERROR: Required dependency is missing."
-          exit 1
+          python app.py &
+          sleep 3
+      - name: Check health and version endpoints
+        run: |
+          curl -f http://127.0.0.1:8080/health
+          curl -f http://127.0.0.1:8080/version

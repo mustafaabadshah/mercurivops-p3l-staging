@@ -14,6 +14,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 model = LogisticRegression(max_iter=200)
 model.fit(X_train, y_train)
 accuracy = float(model.score(X_test, y_test))
+print(f"Model test accuracy: {accuracy}")
 
 class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
     def do_GET(self):

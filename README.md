@@ -1,18 +1,14 @@
-# mercurivops-p3l-staging
+# Iris model service
 
-## Build and Run with Docker
+Data → train → check → container, each step repeatable.
 
-1. Build the image:
-   ```bash
-   docker build -t my-python-app .
-   ```
-2. Run the container:
-   ```bash
-   docker run -p 8080:8080 my-python-app
-   ```
+```bash
+pip install -r requirements.txt -r requirements-train.txt
+dvc repro            # prepare, train, evaluate
+dvc metrics show     # accuracy
+docker build -t iris-service .
+docker run -p 8080:8080 iris-service
+```
 
-## Endpoints
-
-- `/`: Returns `OK`
-- `/health`: Returns `OK`
-- `/version`: Returns `1.1`
+Pages: `/health`, `/version`, `/model`, `/predict?features=5.1,3.5,1.4,0.2`.
+The build fails if accuracy is below `evaluate.min_accuracy` in `params.yaml`.

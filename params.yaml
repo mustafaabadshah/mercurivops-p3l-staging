@@ -1,0 +1,7 @@
+prepare:
+  test_size: 0.25
+  seed: 0
+train:
+  max_iter: 200
+evaluate:
+  min_accuracy: 0.9

@@ -1,26 +1,31 @@
-name: MercurivOps Staging CI
+name: CI
 
 on:
   push:
   workflow_dispatch:
 
 jobs:
-  test:
+  pipeline:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Check compilation
-        run: python -m py_compile app.py
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-      - name: Start application
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt -r requirements-train.txt
+      - name: Run the DVC pipeline
         run: |
-          python app.py &
-          sleep 10
-      - name: Check health and version endpoints
+          [ -d .dvc ] || dvc init --no-scm
+          dvc repro
+          dvc metrics show
+      - name: Test the model
+        run: python -m unittest discover -s tests -v
+      - name: Build the container
+        run: docker build -t iris-service .
+      - name: Start it and check the answers
         run: |
-          curl -f http://127.0.0.1:8080/health
+          docker run -d --name iris -p 8080:8080 iris-service
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8080/health && break; sleep 2; done
           curl -f http://127.0.0.1:8080/version
+          curl -f "http://127.0.0.1:8080/predict?features=5.1,3.5,1.4,0.2"

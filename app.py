@@ -2,18 +2,14 @@
 import json
 from urllib.parse import urlparse, parse_qs
 from http.server import HTTPServer, BaseHTTPRequestHandler
-from sklearn.datasets import load_iris
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LogisticRegression
+from pathlib import Path
 
-# Train model at start-up
-iris = load_iris()
-X_train, X_test, y_train, y_test = train_test_split(
-    iris.data, iris.target, random_state=0
-)
-model = LogisticRegression(max_iter=200)
-model.fit(X_train, y_train)
-accuracy = float(model.score(X_test, y_test))
+import joblib
+
+# The model and its score come from the DVC pipeline (dvc.yaml), made while the image is built.
+model = joblib.load("model/model.joblib")
+accuracy = json.loads(Path("metrics.json").read_text())["accuracy"]
+TARGET_NAMES = ["setosa", "versicolor", "virginica"]
 
 class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
     def do_GET(self):
@@ -55,7 +51,7 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
                 if len(features) != 4:
                     raise ValueError("Expected 4 features")
                 pred_idx = model.predict([features])[0]
-                pred_name = iris.target_names[pred_idx]
+                pred_name = TARGET_NAMES[int(pred_idx)]
                 self.send_response(200)
                 self.send_header('Content-Type', 'application/json; charset=utf-8')
                 self.end_headers()

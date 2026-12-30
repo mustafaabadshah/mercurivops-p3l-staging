@@ -1,0 +1,35 @@
+# Version control and CI
+.git
+.gitignore
+.github/
+
+# Documentation
+README.md
+
+# Tests
+tests/
+
+# Python caches and virtual environments
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# DVC internals and locks (dvc.yaml and params.yaml are needed by the build)
+.dvc/
+.dvcignore
+dvc.lock
+
+# Data and model artifacts (the build regenerates model/ and metrics.json)
+data/
+model/
+metrics.json
+
+# Secrets
+.env
+.env.*
+
+# Docker files themselves
+Dockerfile
+.dockerignore

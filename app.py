@@ -27,6 +27,17 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
             self.send_header('Content-Type', 'text/plain; charset=utf-8')
             self.end_headers()
             self.wfile.write(b'OK\n')
+        elif path == '/ready':
+            if model is not None:
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/plain; charset=utf-8')
+                self.end_headers()
+                self.wfile.write(b'OK\n')
+            else:
+                self.send_response(503)
+                self.send_header('Content-Type', 'text/plain; charset=utf-8')
+                self.end_headers()
+                self.wfile.write(b'model not loaded\n')
         elif path == '/version':
             self.send_response(200)
             self.send_header('Content-Type', 'text/plain; charset=utf-8')

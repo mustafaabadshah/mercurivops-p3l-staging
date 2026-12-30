@@ -1,5 +1,6 @@
 
 import json
+import math
 from urllib.parse import urlparse, parse_qs
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
@@ -50,6 +51,8 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
                 features = [float(x) for x in features_param[0].split(',')]
                 if len(features) != 4:
                     raise ValueError("Expected 4 features")
+                if not all(math.isfinite(f) for f in features):
+                    raise ValueError("Non-finite feature value")
                 pred_idx = model.predict([features])[0]
                 pred_name = TARGET_NAMES[int(pred_idx)]
                 self.send_response(200)

@@ -1,5 +1,6 @@
 
 import json
+import os
 from urllib.parse import urlparse, parse_qs
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
@@ -31,7 +32,7 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header('Content-Type', 'text/plain; charset=utf-8')
             self.end_headers()
-            self.wfile.write(b'2.0\n')
+            self.wfile.write(os.environ.get('APP_VERSION', '2.0').encode('utf-8') + b'\n')
         elif path == '/model':
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')

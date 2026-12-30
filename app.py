@@ -1,5 +1,6 @@
 
 import json
+import platform
 from urllib.parse import urlparse, parse_qs
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
@@ -62,6 +63,12 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
                 self.send_header('Content-Type', 'application/json; charset=utf-8')
                 self.end_headers()
                 self.wfile.write(json.dumps({"error": "Invalid features input"}).encode('utf-8'))
+        elif path == '/info':
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            response_data = {"name": "iris", "python_version": platform.python_version()}
+            self.wfile.write(json.dumps(response_data).encode('utf-8'))
         else:
             self.send_response(404)
             self.end_headers()

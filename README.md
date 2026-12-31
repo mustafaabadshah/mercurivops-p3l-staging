@@ -11,4 +11,4 @@ docker run -p 8080:8080 iris-service
 ```
 
 Pages: `/health`, `/version`, `/model`, `/predict?features=5.1,3.5,1.4,0.2`.
-The build fails if accuracy is below `evaluate.min_accuracy` in `params.yaml`.
+The build fails if accuracy is below `evaluate.min_accuracy` in `params.yaml` (currently 0.92).

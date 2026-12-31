@@ -47,9 +47,20 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
                 self.wfile.write(json.dumps({"error": "Missing features parameter"}).encode('utf-8'))
                 return
             try:
-                features = [float(x) for x in features_param[0].split(',')]
-                if len(features) != 4:
+                raw_features = features_param[0].split(',')
+                if len(raw_features) != 4:
                     raise ValueError("Expected 4 features")
+                features = []
+                for position, raw_value in enumerate(raw_features, start=1):
+                    try:
+                        features.append(float(raw_value))
+                    except (ValueError, TypeError):
+                        self.send_response(400)
+                        self.send_header('Content-Type', 'application/json; charset=utf-8')
+                        self.end_headers()
+                        message = f"Invalid features input: position {position} is not a number"
+                        self.wfile.write(json.dumps({"error": message}).encode('utf-8'))
+                        return
                 pred_idx = model.predict([features])[0]
                 pred_name = TARGET_NAMES[int(pred_idx)]
                 self.send_response(200)

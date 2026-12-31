@@ -4,4 +4,4 @@ prepare:
 train:
   max_iter: 200
 evaluate:
-  min_accuracy: 0.9
+  min_accuracy: 0.92

@@ -50,12 +50,14 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
                 features = [float(x) for x in features_param[0].split(',')]
                 if len(features) != 4:
                     raise ValueError("Expected 4 features")
-                pred_idx = model.predict([features])[0]
-                pred_name = TARGET_NAMES[int(pred_idx)]
+                proba = model.predict_proba([features])[0]
+                pred_idx = int(max(range(len(proba)), key=lambda i: proba[i]))
+                confidence = round(float(proba[pred_idx]), 3)
+                pred_name = TARGET_NAMES[pred_idx]
                 self.send_response(200)
                 self.send_header('Content-Type', 'application/json; charset=utf-8')
                 self.end_headers()
-                response_data = {"prediction": pred_name}
+                response_data = {"prediction": pred_name, "confidence": confidence}
                 self.wfile.write(json.dumps(response_data).encode('utf-8'))
             except (ValueError, TypeError):
                 self.send_response(400)

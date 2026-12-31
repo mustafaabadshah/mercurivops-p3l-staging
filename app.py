@@ -24,9 +24,9 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
             self.wfile.write(b'Hello from MercurivOps\n')
         elif path == '/health':
             self.send_response(200)
-            self.send_header('Content-Type', 'text/plain; charset=utf-8')
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
             self.end_headers()
-            self.wfile.write(b'OK\n')
+            self.wfile.write(json.dumps({"status": "ok"}).encode('utf-8'))
         elif path == '/version':
             self.send_response(200)
             self.send_header('Content-Type', 'text/plain; charset=utf-8')

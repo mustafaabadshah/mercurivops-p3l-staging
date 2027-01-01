@@ -14,6 +14,7 @@ RUN useradd --create-home --shell /bin/bash appuser
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py .
+COPY todo.html .
 COPY --from=train /app/model ./model
 COPY --from=train /app/metrics.json .
 USER appuser

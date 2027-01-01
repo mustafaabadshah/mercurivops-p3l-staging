@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-do list</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.4rem; }
+    form { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    input[type=text] { flex: 1; padding: 0.4rem; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0; }
+    li.done span { text-decoration: line-through; color: #888; }
+    li span { flex: 1; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>To-do list</h1>
+  <form id="add-form">
+    <input type="text" id="new-item" placeholder="What needs doing?" autocomplete="off" required>
+    <button type="submit">Add</button>
+  </form>
+  <ul id="list"></ul>
+  <script>
+    const STORAGE_KEY = 'todo-items';
+    const form = document.getElementById('add-form');
+    const input = document.getElementById('new-item');
+    const list = document.getElementById('list');
+
+    function loadItems() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveItems(items) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function render() {
+      const items = loadItems();
+      list.innerHTML = '';
+      items.forEach((item, index) => {
+        const li = document.createElement('li');
+        if (item.done) li.classList.add('done');
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = item.done;
+        checkbox.addEventListener('change', () => {
+          const current = loadItems();
+          current[index].done = checkbox.checked;
+          saveItems(current);
+          render();
+        });
+
+        const span = document.createElement('span');
+        span.textContent = item.text;
+
+        const remove = document.createElement('button');
+        remove.textContent = 'Delete';
+        remove.addEventListener('click', () => {
+          const current = loadItems();
+          current.splice(index, 1);
+          saveItems(current);
+          render();
+        });
+
+        li.appendChild(checkbox);
+        li.appendChild(span);
+        li.appendChild(remove);
+        list.appendChild(li);
+      });
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      const items = loadItems();
+      items.push({ text: text, done: false });
+      saveItems(items);
+      input.value = '';
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

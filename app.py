@@ -8,7 +8,9 @@ import joblib
 
 # The model and its score come from the DVC pipeline (dvc.yaml), made while the image is built.
 model = joblib.load("model/model.joblib")
-accuracy = json.loads(Path("metrics.json").read_text())["accuracy"]
+metrics = json.loads(Path("metrics.json").read_text())
+accuracy = metrics["accuracy"]
+test_rows = metrics.get("test_rows")
 TARGET_NAMES = ["setosa", "versicolor", "virginica"]
 
 class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
@@ -36,7 +38,7 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
             self.end_headers()
-            response_data = {"name": "iris", "accuracy": accuracy}
+            response_data = {"name": "iris", "accuracy": accuracy, "test_rows": test_rows}
             self.wfile.write(json.dumps(response_data).encode('utf-8'))
         elif path == '/predict':
             features_param = query.get('features')

@@ -11,6 +11,6 @@ minimum = yaml.safe_load(Path("params.yaml").read_text())["evaluate"]["min_accur
 test = pd.read_csv("data/test.csv")
 model = joblib.load("model/model.joblib")
 accuracy = float(model.score(test.drop(columns="label").values, test["label"]))
-Path("metrics.json").write_text(json.dumps({"accuracy": round(accuracy, 4)}) + "\n")
+Path("metrics.json").write_text(json.dumps({"accuracy": round(accuracy, 4), "test_rows": int(len(test))}) + "\n")
 if accuracy < minimum:
     sys.exit(f"Accuracy {accuracy:.3f} is below the minimum {minimum}.")

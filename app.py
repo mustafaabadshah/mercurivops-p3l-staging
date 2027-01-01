@@ -29,9 +29,9 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps({"status": "ok"}).encode('utf-8'))
         elif path == '/version':
             self.send_response(200)
-            self.send_header('Content-Type', 'text/plain; charset=utf-8')
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
             self.end_headers()
-            self.wfile.write(b'2.0\n')
+            self.wfile.write(json.dumps({"version": "2.0"}).encode('utf-8'))
         elif path == '/model':
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
